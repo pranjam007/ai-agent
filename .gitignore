@@ -1,0 +1,11 @@
+# Local secrets
+.env
+
+# Compiled binaries
+ai-agent.exe
+ai-agent
+
+# IDE files
+.idea/
+*.iml
+
