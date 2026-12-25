@@ -197,7 +197,7 @@ func TestAgentUnknownToolRecoveredGracefully(t *testing.T) {
 		},
 	}
 
-	ag, err := NewWithModelClient(mock, Config{})
+	ag, err := NewWithModelClient(mock, Config{Model: "test-model"})
 	if err != nil {
 		t.Fatalf("NewWithModelClient failed: %v", err)
 	}
@@ -243,7 +243,7 @@ func TestAgentMaxStepsGuardAndRollback(t *testing.T) {
 		responses: []*genai.GenerateContentResponse{loopResp, loopResp},
 	}
 
-	ag, err := NewWithModelClient(mock, Config{MaxSteps: 2, Registry: reg})
+	ag, err := NewWithModelClient(mock, Config{Model: "test-model", MaxSteps: 2, Registry: reg})
 	if err != nil {
 		t.Fatalf("NewWithModelClient failed: %v", err)
 	}
@@ -254,5 +254,12 @@ func TestAgentMaxStepsGuardAndRollback(t *testing.T) {
 	}
 	if len(ag.History()) != 0 {
 		t.Fatalf("expected history rollback on failure, got %d entries", len(ag.History()))
+	}
+}
+
+func TestAgentRequiresExplicitModel(t *testing.T) {
+	mock := &mockModelClient{}
+	if _, err := NewWithModelClient(mock, Config{}); err == nil || !strings.Contains(err.Error(), "model is required") {
+		t.Fatalf("expected model required error, got %v", err)
 	}
 }

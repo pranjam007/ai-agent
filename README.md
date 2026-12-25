@@ -12,10 +12,11 @@ A clean, modular AI agent built from scratch in Go using the official Google Gen
 ## Quick Start
 
 1. Get a Gemini API key from Google AI Studio and either:
-   - Copy `.env.example` to `.env` and set `GEMINI_API_KEY=your-api-key` (`.env` is gitignored), **or**
-   - Set it in PowerShell:
+   - Copy `.env.example` to `.env` and set both `GEMINI_API_KEY` and `GEMINI_MODEL` (`.env` is gitignored), **or**
+   - Set them in PowerShell:
      ```powershell
      $env:GEMINI_API_KEY = "your-api-key"
+     $env:GEMINI_MODEL = "your-model-id"
      ```
 
 2. Run the interactive agent:
@@ -32,7 +33,7 @@ A clean, modular AI agent built from scratch in Go using the official Google Gen
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `-model` | `GEMINI_MODEL` or `gemini-2.5-flash` | Gemini model ID to use |
+| `-model` | `GEMINI_MODEL` (required) | Gemini model ID to use (no hardcoded default) |
 | `-dir` | `.` | Workspace root directory accessible to file tools |
 | `-max-steps` | `10` | Maximum tool-calling iterations per user turn |
 | `-system` | built-in assistant prompt | Custom system prompt |

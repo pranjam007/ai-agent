@@ -30,12 +30,7 @@ func run() error {
 		return err
 	}
 
-	defaultModel := os.Getenv("GEMINI_MODEL")
-	if defaultModel == "" {
-		defaultModel = agent.DefaultModel
-	}
-
-	modelFlag := flag.String("model", defaultModel, "Gemini model ID to use (or set GEMINI_MODEL)")
+	modelFlag := flag.String("model", os.Getenv("GEMINI_MODEL"), "Gemini model ID to use (required via -model or GEMINI_MODEL)")
 	dirFlag := flag.String("dir", ".", "Workspace directory accessible to file tools")
 	maxStepsFlag := flag.Int("max-steps", agent.DefaultMaxSteps, "Maximum tool-calling steps per turn")
 	systemFlag := flag.String("system", defaultSystemPrompt, "System instruction for the agent")
@@ -44,6 +39,9 @@ func run() error {
 
 	if os.Getenv("GEMINI_API_KEY") == "" && os.Getenv("GOOGLE_API_KEY") == "" {
 		return fmt.Errorf("GEMINI_API_KEY is not set.\nAdd GEMINI_API_KEY=your-api-key to a .env file, or set it in PowerShell with: $env:GEMINI_API_KEY=\"your-api-key\"")
+	}
+	if strings.TrimSpace(*modelFlag) == "" {
+		return fmt.Errorf("no Gemini model specified.\nAdd GEMINI_MODEL=<model-id> to your .env file, set $env:GEMINI_MODEL, or pass -model <model-id>")
 	}
 
 	ctx := context.Background()

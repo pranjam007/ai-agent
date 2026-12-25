@@ -9,7 +9,6 @@ import (
 )
 
 const (
-	DefaultModel    = "gemini-2.5-flash"
 	DefaultMaxSteps = 10
 )
 
@@ -64,7 +63,7 @@ func NewWithModelClient(client ModelClient, cfg Config) (*Agent, error) {
 	}
 	model := strings.TrimSpace(cfg.Model)
 	if model == "" {
-		model = DefaultModel
+		return nil, fmt.Errorf("model is required: specify a Gemini model via GEMINI_MODEL or Config.Model")
 	}
 	maxSteps := cfg.MaxSteps
 	if maxSteps <= 0 {
